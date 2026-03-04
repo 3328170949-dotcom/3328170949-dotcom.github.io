@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes"><title>客户信息档案_已填</title><style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background: #e9f0f5;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Roboto, "Segoe UI", Arial, sans-serif;
+            padding: 12px 10px 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .card {
+            max-width: 700px;
+            width: 100%;
+            margin: 0 auto;
+            background: white;
+            border-radius: 28px 28px 24px 24px;
+            box-shadow: 0 10px 30px rgba(0,20,40,0.12);
+            overflow: hidden;
+            padding: 20px 18px 30px;
+            border: 1px solid rgba(200,218,230,0.4);
+        }
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 650;
+            color: #153e5a;
+            margin: 0 0 6px 0;
+            letter-spacing: -0.3px;
+            border-left: 6px solid #3f8db3;
+            padding-left: 16px;
+        }
+        h2 {
+            font-size: 1.45rem;
+            font-weight: 620;
+            color: #1c4c6e;
+            margin: 22px 0 12px 0;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #c6dcee;
+        }
+        h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #215e7c;
+            margin: 20px 0 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #ffffff;
+            border-radius: 18px;
+            border: 1px solid #cbdae7;
+            margin: 12px 0 10px;
+            font-size: 0.9rem;
+            table-layout: fixed;
+        }
+        th {
+            background-color: #e3eef9;
+            color: #133240;
+            font-weight: 600;
+            padding: 12px 6px;
+            text-align: left;
+            border: 1px solid #b6cfdf;
+            font-size: 0.9rem;
+        }
+        td {
+            padding: 8px 6px;
+            border: 1px solid #c9d9e7;
+            background: white;
+        }
+        input, textarea, select {
+            font-size: 0.95rem;
+            font-family: inherit;
+            border: none;
+            border-bottom: 1.2px solid #9bbcd2;
+            background: transparent;
+            width: 100%;
+            padding: 6px 4px;
+            outline: none;
+            transition: 0.1s;
+            -webkit-appearance: none;
+            border-radius: 0;
+        }
+        input:focus, textarea:focus, select:focus {
+            border-bottom-color: #1f6e9f;
+            border-bottom-width: 2.2px;
+            background-color: #f6fbfe;
+        }
+        input[type="checkbox"], input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            margin: 0 5px 0 0;
+            vertical-align: middle;
+            accent-color: #236b97;
+            border: 1px solid #7d9eb5;
+            border-radius: 4px;
+            -webkit-appearance: checkbox;
+            appearance: checkbox;
+            flex-shrink: 0;
+        }
+        .checkbox-group {
+            background: #f7fbfe;
+            border: 1px solid #cde0ed;
+            border-radius: 22px;
+            padding: 14px 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px 22px;
+            margin: 6px 0 12px;
+        }
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+            gap: 4px;
+        }
+        .inline-flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 20px;
+            background: #f3f9ff;
+            border-radius: 26px;
+            padding: 12px 18px;
+            border: 1px solid #d1e2f2;
+            margin: 8px 0 14px;
+        }
+        .bordered-block {
+            border: 1px solid #d7e5f0;
+            border-radius: 30px;
+            padding: 16px 20px;
+            background: #f9fdff;
+            margin: 12px 0;
+        }
+        .label-strong {
+            font-weight: 600;
+            color: #1a4c69;
+            margin-right: 5px;
+        }
+        hr {
+            border: none;
+            border-top: 2px dotted #b8d2e5;
+            margin: 18px 0;
+        }
+        .btn-download {
+            background: #1f5a83;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 550;
+            padding: 18px 30px;
+            border-radius: 50px;
+            width: 100%;
+            max-width: 360px;
+            margin: 30px auto 10px;
+            display: block;
+            box-shadow: 0 10px 20px rgba(20,60,90,0.3);
+            border: 1px solid #3174a3;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+        .btn-download:active {
+            background: #134162;
+            transform: scale(0.98);
+        }
+        .small-hint {
+            font-size: 0.8rem;
+            color: #567e9a;
+            text-align: center;
+            margin-top: 8px;
+        }
+        /* 微信内点击输入不缩放 */
+        input, select, textarea {
+            font-size: 16px;
+        }
+        /* 保证长文本换行 */
+        .wrap-text {
+            white-space: normal;
+            word-break: break-word;
+        }
+        /* 复选框内部文字不换行 */
+        .checkbox-item {
+            white-space: nowrap;
+        }
+        @media (max-width: 480px) {
+            .checkbox-item {
+                white-space: normal;
+            }
+            th, td {
+                padding: 6px 3px;
+            }
+        }
+    </style></head>
+<body style="background:#e9f0f5; padding:12px 10px; display:block;"><div class="card" id="wechatForm">
+    <h1>📋 客户基本信息</h1>
+
+    <!-- 表格：姓名/性别/年龄/婚姻 + 联系电话/微信/通话时间 -->
+    <table>
+        <tbody><tr><th>姓名</th><th>性别</th><th>年龄</th><th>婚姻</th></tr>
+        <tr>
+            <td><input type="text" placeholder="例：张丽" value=""></td>
+            <td><input type="text" placeholder="女/男" value=""></td>
+            <td><input type="text" placeholder="38" value=""></td>
+            <td><input type="text" placeholder="已婚/未婚" value=""></td>
+        </tr>
+        <tr><th>联系电话</th><th>微信</th><th colspan="2">适合通话时间</th></tr>
+        <tr>
+            <td><input type="tel" placeholder="手机号" value=""></td>
+            <td><input type="text" placeholder="微信号" value=""></td>
+            <td colspan="2"><input type="text" placeholder="例：工作日10-12点" value=""></td>
+        </tr>
+    </tbody></table>
+
+    <!-- 工作性质 + 家庭住址 -->
+    <div style="display: flex; flex-wrap: wrap; gap: 15px 20px; margin: 10px 0 20px;">
+        <div style="flex:1 1 180px;"><span class="label-strong">工作性质</span> <input type="text" placeholder="文职/自由职业" value=""></div>
+        <div style="flex:2 1 240px;"><span class="label-strong">家庭住址</span> <input type="text" placeholder="详细地址" value=""></div>
+    </div>
+
+    <hr>
+
+    <h2>⚖️ 体重管理前/后身体信息</h2>
+    <table>
+        <tbody><tr><th>身高(m)</th><th>体重(kg)</th><th>BMI指数</th><th>体脂率(%)</th></tr>
+        <tr><td><input placeholder="1.65"></td><td><input placeholder="70.2"></td><td><input placeholder="25.8"></td><td><input placeholder="32%"></td></tr>
+        <tr><th>腰围(cm)</th><th>臀围(cm)</th><th>上胸围(cm)</th><th>下胸围(cm)</th></tr>
+        <tr><td><input placeholder="82"></td><td><input placeholder="98"></td><td><input placeholder="88"></td><td><input placeholder="75"></td></tr>
+        <tr><th>上臂围(cm)</th><th>大腿围(cm)</th><th>小腿围(cm)</th><th>基础代谢率</th></tr>
+        <tr><td><input placeholder="31"></td><td><input placeholder="58"></td><td><input placeholder="36"></td><td><input placeholder="1450 kcal"></td></tr>
+    </tbody></table>
+
+    <!-- 体型 -->
+    <div style="margin: 5px 0 2px;"><strong>体型</strong></div>
+    <div class="checkbox-group">
+        <span class="checkbox-item"><input type="checkbox"> 上身肥胖</span>
+        <span class="checkbox-item"><input type="checkbox"> 下身肥胖</span>
+        <span class="checkbox-item"><input type="checkbox"> 腹部肥胖</span>
+        <span class="checkbox-item"><input type="checkbox"> 全身肥胖</span>
+        <span class="checkbox-item"><input type="checkbox"> 其它： <input type="text" placeholder="描述" style="width:110px; margin-left:4px;"></span>
+    </div>
+
+    <h2>🫀 健康信息</h2>
+    <table>
+        <tbody><tr><th>血糖(mmol/L)</th><th>血压(mmHg)</th><th colspan="2">过敏史</th></tr>
+        <tr>
+            <td><input placeholder="5.6"></td>
+            <td><input placeholder="118/76"></td>
+            <td colspan="2" style="padding:6px;">
+                <div style="display: flex; flex-wrap: wrap; gap: 15px;">
+                    <span><input type="checkbox"> 无</span>
+                    <span style="display: flex; align-items: center; gap:6px;"><input type="checkbox"> 有，过敏源： <input type="text" placeholder="例如：花粉" style="width:130px;"></span>
+                </div>
+            </td>
+        </tr>
+        <tr><th colspan="4">身体病症 (可多选)</th></tr>
+        <tr>
+            <td colspan="4">
+                <div style="display: flex; flex-wrap: wrap; gap: 10px 20px;">
+                    <span><input type="checkbox"> 高血压</span><span><input type="checkbox"> 糖尿病</span><span><input type="checkbox"> 胃病</span>
+                    <span><input type="checkbox"> 心脏病</span><span><input type="checkbox"> 肾病</span><span><input type="checkbox"> 甲亢</span>
+                    <span><input type="checkbox"> 甲减</span><span><input type="checkbox"> 内脏切除</span><span><input type="checkbox"> 子宫肌瘤</span>
+                    <span><input type="checkbox"> 结石</span><span><input type="checkbox"> 失眠</span><span><input type="checkbox"> 更年期</span>
+                    <span><input type="checkbox"> 低血糖</span><span><input type="checkbox"> 贫血</span><span><input type="checkbox"> 癌症</span>
+                    <span style="display: flex; align-items: center; gap:4px;"><input type="checkbox"> 其他： <input type="text" placeholder="病症" style="width:95px;"></span>
+                </div>
+            </td>
+        </tr>
+    </tbody></table>
+
+    <!-- 中医体质 -->
+    <h3>🌿 中医体质</h3>
+    <div class="checkbox-group">
+        <span><input type="checkbox"> 气虚质</span><span><input type="checkbox"> 阳虚质</span><span><input type="checkbox"> 阴虚质</span>
+        <span><input type="checkbox"> 痰湿质</span><span><input type="checkbox"> 湿热质</span><span><input type="checkbox"> 血瘀质</span>
+        <span><input type="checkbox"> 气郁质</span><span><input type="checkbox"> 特禀质</span><span><input type="checkbox"> 平和质</span>
+    </div>
+
+    <!-- 减肥经历 -->
+    <h3>🏋️ 减肥经历</h3>
+    <div class="checkbox-group">
+        <span><input type="checkbox"> 药物</span><span><input type="checkbox"> 仪器</span><span><input type="checkbox"> 针灸</span>
+        <span><input type="checkbox"> 溶脂</span><span><input type="checkbox"> 抽脂</span><span><input type="checkbox"> 运动</span>
+        <span style="display: flex; align-items: center;"> 其他方式： <input type="text" placeholder="例如：代餐" style="width:140px; margin-left:6px;"></span>
+    </div>
+
+    <!-- 肥胖起因 -->
+    <h3>📈 肥胖起因</h3>
+    <div class="checkbox-group">
+        <span><input type="checkbox"> 儿童肥胖</span><span><input type="checkbox"> 青春期肥胖</span><span><input type="checkbox"> 工作后肥胖</span>
+        <span><input type="checkbox"> 婚后肥胖</span><span><input type="checkbox"> 产后肥胖</span><span><input type="checkbox"> 更年期肥胖</span>
+        <span><input type="checkbox"> 病理性肥胖</span>
+    </div>
+
+    <!-- 经期 -->
+    <h3>🌸 经期</h3>
+    <div class="bordered-block" style="display: flex; flex-wrap: wrap; gap: 15px 25px;">
+        <span><input type="checkbox"> 提前</span><span><input type="checkbox"> 延后</span><span><input type="checkbox"> 痛经</span>
+        <span><input type="checkbox"> 有血块</span><span><input type="checkbox"> 停经</span>
+        <span style="display: flex; align-items: center;">每月经期日期： <input type="text" placeholder="例：每月5日" style="width:110px;"></span>
+    </div>
+
+    <!-- 性格情绪状态 + 长期服药 -->
+    <h3>😐 性格情绪状态 &amp; 服药</h3>
+    <div class="bordered-block" style="display: flex; flex-wrap: wrap; gap: 20px;">
+        <span class="label-strong">是否长期服药</span>
+        <span><input type="checkbox"> 否</span>
+        <span style="display: flex; align-items: center; gap:5px;"><input type="checkbox"> 是，种类： <input type="text" placeholder="药物名" style="width:170px;"></span>
+    </div>
+
+    <!-- 客户需求自述 -->
+    <h3>📝 客户需求自述</h3>
+    <textarea rows="3" placeholder="例如：希望3个月减重8kg，改善腰围，调理睡眠..." style="width:100%; border:1px solid #bcd3e6; border-radius:22px; padding:15px;"></textarea>
+
+    <h2>🌙 生活方式信息</h2>
+
+    <!-- 早中晚餐+宵夜 时间 -->
+    <div class="inline-flex-row">
+        <span><strong>早餐时间</strong> <input type="text" placeholder="07:30" style="width:85px;"></span>
+        <span><strong>中餐时间</strong> <input type="text" placeholder="12:00" style="width:85px;"></span>
+        <span><strong>晚餐时间</strong> <input type="text" placeholder="18:30" style="width:85px;"></span>
+        <span><strong>宵夜</strong> <input type="text" placeholder="偶尔/从不" style="width:95px;"></span>
+    </div>
+
+    <!-- 饮食偏好 多选 + 额外框 -->
+    <h3>🍜 饮食偏好</h3>
+    <div class="checkbox-group" style="padding: 15px;">
+        <span><input type="checkbox"> 偏肉类</span><span><input type="checkbox"> 偏素食</span><span><input type="checkbox"> 偏重味</span>
+        <span><input type="checkbox"> 偏清淡</span><span><input type="checkbox"> 有宵夜</span><span><input type="checkbox"> 吃饭快</span>
+        <span><input type="checkbox"> 食欲好</span><span><input type="checkbox"> 油炸食品</span><span><input type="checkbox"> 科学饮食</span>
+        <span><input type="checkbox"> 长期外卖</span>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 15px 25px; background: white; border-radius: 30px; padding: 10px 18px; border:1px solid #d7e0e8; margin-top: 0;">
+        <span>每日餐饮： <input type="text" placeholder="三餐+下午茶" style="width:160px;"></span>
+        <span>零食： <input type="text" placeholder="坚果/甜食" style="width:140px;"></span>
+        <span>个人饮食禁忌： <input type="text" placeholder="不吃海鲜/辛辣" style="width:170px;"></span>
+    </div>
+
+    <!-- 饮水情况 -->
+    <h3>💧 饮水情况</h3>
+    <div class="bordered-block" style="display: flex; flex-wrap: wrap; gap: 16px 25px;">
+        <span><input type="checkbox"> 2-3杯</span><span><input type="checkbox"> 3-5杯</span><span><input type="checkbox"> 5-8杯</span><span><input type="checkbox"> 8杯以上</span>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;">
+            <span>喜欢饮品：</span>
+            <span><input type="checkbox"> 瓶装饮料</span><span><input type="checkbox"> 咖啡</span><span><input type="checkbox"> 茶</span>
+            <span><input type="checkbox"> 清水</span><span><input type="checkbox"> 其他 <input type="text" placeholder="豆浆" style="width:80px;"></span>
+        </div>
+    </div>
+
+    <!-- 排便情况 -->
+    <h3>🚽 排便情况</h3>
+    <div class="checkbox-group">
+        <span><input type="checkbox"> 便秘</span><span><input type="checkbox"> 腹泻</span><span><input type="checkbox"> 痔疮</span>
+        <span><input type="checkbox"> 出血</span><span><input type="checkbox"> 夜尿</span>
+        <span>其他： <input type="text" placeholder="不规律" style="width:120px;"></span>
+    </div>
+
+    <!-- 饮酒 + 睡眠 -->
+    <h3>🍷 饮酒 &amp; 睡眠</h3>
+    <div class="bordered-block" style="display: flex; flex-wrap: wrap; gap: 20px 30px;">
+        <div style="display: flex; align-items: center; gap: 8px;"><span class="label-strong">是否饮酒</span> <input type="checkbox"> 是 <input type="checkbox"> 否</div>
+        <div style="display: flex; flex-wrap: wrap; gap: 12px 20px;">
+            <span><input type="checkbox"> 12点前</span><span><input type="checkbox"> 1点前</span><span><input type="checkbox"> 2点后</span>
+            <span><input type="checkbox"> 经常熬夜</span><span><input type="checkbox"> 8小时以上</span><span><input type="checkbox"> 6-8小时</span>
+            <span><input type="checkbox"> 不足5小时</span><span>其他： <input type="text" placeholder="失眠" style="width:90px;"></span>
+        </div>
+    </div>
+
+    <!-- 说明及下载按钮（此处功能调整为复制/保存，但为了微信内可用，我们保留下载按钮，它会触发保存当前页面） -->
+    <hr>
+    <div style="display: flex; justify-content: center;">
+        <button class="btn-download" id="saveWechatBtn">📥 保存当前填写内容 (HTML)</button>
+    </div>
+    <p class="small-hint">在微信内填写后点此保存，可生成带已填内容的文件</p>
+</div></body>
+</html>
